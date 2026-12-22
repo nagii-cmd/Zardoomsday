@@ -8395,7 +8395,7 @@ pos:function(){var h=hp(),tn=now();if(!h){if(LF.fid||LF.url||LF.file||LF.srv.len
 if(!h){goUI(0);if(Y.cur||Y.p||Y.box)kill();return}if(!h.zyv)h={zyv:DFL,zyt:0,zyp:1,zya:0,zyn:-9,zyl:1,dflt:1,state:h.state,zgo:h.zgo};var c=window.CIN;
 if(!c||!c.on||window.__jcwOn){goUI(0);hide();if(Y.p&&Y.rdy){try{Y.p.pauseVideo()}catch(e){}}return}
 goUI(isHost&&gate(h));var ok=place();if(Y.box)Y.box.style.display=ok?"block":"none";
-var t=now();if(t-Y.tk<350)return;Y.tk=t;try{step(h,t)}catch(e){console.error(e)}},
+var t=now();if(t-Y.tk<350)return;Y.tk=t;try{step(h,t)}catch(e){console.error(e)}try{if(window.ZLT)ZLT.tick()}catch(e){}},
 set:function(u){var r=parse(u);if(!r){var q=String(u||"").trim();if(/^http:\/\/[^\s#]+?\.(?:mp4|webm|m4v|mov|ogv|m3u8)(?:[?#]|$)/i.test(q))return say("رابط الفيديو يجب أن يبدأ بـ https","bad");if(/^https?:\/\//i.test(q)&&!/youtu|twitch|kick/i.test(q))return say("هذا رابط صفحة وليس رابط فيديو مباشر. المطلوب رابط ملف الفيديو نفسه (mp4 / webm / m3u8) ويبدأ بـ https","bad");return say("الرابط غير صالح. استخدم رابط يوتيوب أو Twitch أو Kick أو رابط فيديو مباشر","bad")}Y.er="";pub({znu:"",zyv:r.id,zyt:r.t,zyp:1,zya:0,zyl:r.lv?1:0,zgo:0});if(r.id.slice(0,3)==="pg:")say("تم تحديد المباراة للجميع. إذا ما ظهر البث فالموقع يمنع عرضه داخل اللعبة، جرّب رابط مشغّل ثاني")},
 admin:function(bd,mk,bt,again,ic,ib){var h=hp();if(!h)return;Y.ag=again;
 var zq=function(t,l,f,c){var x=document.createElement("button");x.type="button";x.className="zb zq"+(c?" "+c:"");x.setAttribute("aria-label",l);x.title=l;if(/^<svg/.test(t))x.innerHTML=t;else x.textContent=t;x.addEventListener("click",function(e){e.stopPropagation();try{if(typeof sfx==="function")sfx("click")}catch(_){}try{f()}catch(er){console.error(er)}});return x};
@@ -8477,60 +8477,60 @@ new MutationObserver(function(){if(document.body.classList.contains("zfit")){siz
 </script>
 <style id="zlt-css">
 /* ترجمة فورية بالذكاء الاصطناعي (EN → AR) عند رفع ملف فقط */
-#zcc{position:fixed;z-index:calc(var(--z-hud) + 8);display:none;align-items:center;justify-content:center;padding:0;margin:0;min-height:0;box-sizing:border-box;cursor:pointer;transition:opacity .35s ease,transform .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#zcc.on{display:flex}
-#zcc:active{transform:scale(.92)}
-#zcc svg{width:22px;height:22px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
-#zcc.lit{box-shadow:inset 0 1px .7px rgba(255,255,255,.65),0 0 14px rgba(96,184,255,.6)!important;border-color:rgba(130,205,255,.78)!important}
-html:root body.zidle #zcc#zcc:not(.pop-open){opacity:0!important;pointer-events:none!important}
-html:root body.zfit.zpgon #zcc#zcc{display:none!important}
+html:root body #zcc#zcc#zcc{position:fixed;z-index:calc(var(--z-hud) + 8);display:none;align-items:center;justify-content:center;padding:0!important;margin:0!important;min-width:0!important;min-height:0!important;box-sizing:border-box;cursor:pointer;pointer-events:auto;transition:opacity .35s ease,transform .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-shadow:none}
+html:root body #zcc#zcc#zcc.on{display:flex!important}
+html:root body #zcc#zcc#zcc:active{transform:scale(.92)}
+html:root body #zcc#zcc#zcc svg{width:22px;height:22px;display:block;flex:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+html:root body #zcc#zcc#zcc.lit{box-shadow:inset 0 1px .7px rgba(255,255,255,.65),0 0 14px rgba(96,184,255,.6)!important;border-color:rgba(130,205,255,.78)!important}
+html:root body.zidle #zcc#zcc#zcc:not(.pop-open){opacity:0!important;pointer-events:none!important}
+html:root body.zfit.zpgon #zcc#zcc#zcc{display:none!important}
 
 /* قائمة التحكم: خياران فقط (تفعيل/إطفاء + حجم الخط) للمضيف والجميع */
-#zcc-pop{position:fixed;z-index:calc(var(--z-hud) + 12);display:none;flex-direction:column;gap:14px;width:248px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:14px 16px;border-radius:18px;direction:rtl;color:#fff;font:700 13px system-ui,Tahoma,sans-serif;background:linear-gradient(155deg,rgba(28,34,46,.82),rgba(12,15,22,.76));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px .7px rgba(255,255,255,.45),0 14px 36px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);-webkit-tap-highlight-color:transparent}
-#zcc-pop.open{display:flex}
-#zcc-pop .zlt-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#zcc-pop .zlt-lbl{font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-#zcc-pop .zlt-val{font:700 12px system-ui,sans-serif;direction:ltr;color:rgba(255,255,255,.88);min-width:38px;text-align:left}
+html:root body #zcc-pop#zcc-pop{position:fixed;z-index:calc(var(--z-hud) + 12);display:none;flex-direction:column;gap:14px;width:248px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:14px 16px;border-radius:18px;direction:rtl;color:#fff;font:700 13px system-ui,Tahoma,sans-serif;background:linear-gradient(155deg,rgba(28,34,46,.86),rgba(12,15,22,.82));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px .7px rgba(255,255,255,.45),0 14px 36px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);-webkit-tap-highlight-color:transparent;pointer-events:auto}
+html:root body #zcc-pop#zcc-pop.open{display:flex!important}
+html:root body #zcc-pop#zcc-pop .zlt-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html:root body #zcc-pop#zcc-pop .zlt-lbl{font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+html:root body #zcc-pop#zcc-pop .zlt-val{font:700 12px system-ui,sans-serif;direction:ltr;color:rgba(255,255,255,.9);min-width:38px;text-align:left}
 
-/* مفتاح التفعيل / الإطفاء */
-#zcc-pop .zlt-sw{position:relative;width:46px;height:26px;flex:none;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);padding:0;margin:0;cursor:pointer;transition:background .2s ease,border-color .2s ease;box-sizing:border-box}
-#zcc-pop .zlt-sw::after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .2s cubic-bezier(.25,.8,.25,1)}
-#zcc-pop .zlt-sw[aria-checked="true"]{background:rgba(52,199,89,.9);border-color:rgba(130,245,160,.75)}
-#zcc-pop .zlt-sw[aria-checked="true"]::after{transform:translateX(-20px)}
+/* مفتاح التفعيل / الإطفاء (محمي من قواعد button العامة) */
+html:root body #zcc-pop#zcc-pop button.zlt-sw{all:unset;position:relative!important;display:block!important;width:46px!important;min-width:46px!important;max-width:46px!important;height:26px!important;min-height:26px!important;max-height:26px!important;flex:none!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.18)!important;padding:0!important;margin:0!important;cursor:pointer!important;transition:background .2s ease,border-color .2s ease;box-sizing:border-box!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:root body #zcc-pop#zcc-pop button.zlt-sw::after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .2s cubic-bezier(.25,.8,.25,1)}
+html:root body #zcc-pop#zcc-pop button.zlt-sw[aria-checked="true"]{background:rgba(52,199,89,.92)!important;border-color:rgba(130,245,160,.8)!important}
+html:root body #zcc-pop#zcc-pop button.zlt-sw[aria-checked="true"]::after{transform:translateX(-20px)}
 
 /* شريط الحجم */
-#zcc-pop .zlt-slwrap{display:flex;flex-direction:column;gap:7px}
-#zcc-pop .zlt-sl{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,.22);outline:none;cursor:pointer;margin:4px 0;direction:ltr}
-#zcc-pop .zlt-sl::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer}
-#zcc-pop .zlt-sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer}
+html:root body #zcc-pop#zcc-pop .zlt-slwrap{display:flex;flex-direction:column;gap:7px}
+html:root body #zcc-pop#zcc-pop input.zlt-sl{-webkit-appearance:none!important;appearance:none!important;width:100%!important;height:6px!important;min-height:6px!important;padding:0!important;margin:6px 0!important;border:0!important;border-radius:999px!important;background:rgba(255,255,255,.26)!important;outline:none!important;cursor:pointer!important;direction:ltr!important;box-shadow:none!important}
+html:root body #zcc-pop#zcc-pop input.zlt-sl::-webkit-slider-thumb{-webkit-appearance:none!important;appearance:none!important;width:20px!important;height:20px!important;border-radius:50%!important;background:#fff!important;border:0!important;box-shadow:0 2px 6px rgba(0,0,0,.4)!important;cursor:pointer!important}
+html:root body #zcc-pop#zcc-pop input.zlt-sl::-moz-range-thumb{width:20px!important;height:20px!important;border-radius:50%!important;background:#fff!important;border:0!important;box-shadow:0 2px 6px rgba(0,0,0,.4)!important;cursor:pointer!important}
 
 /* طبقة عرض الترجمة العربية */
-#zlt-sub{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);transform:translateX(-50%);z-index:calc(var(--z-hud) + 6);max-width:min(88vw,860px);pointer-events:none;text-align:center;direction:rtl;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-weight:700;line-height:1.45;color:#fff;font-size:calc(19px * var(--zlt-s,1));display:none;flex-direction:column;align-items:center;gap:6px;transition:opacity .18s ease}
-#zlt-sub.on{display:flex}
-#zlt-sub .zlt-txt{display:inline-block;padding:6px 16px;border-radius:10px;background:rgba(0,0,0,.68);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);box-shadow:0 4px 16px rgba(0,0,0,.35);unicode-bidi:plaintext;word-break:break-word;white-space:pre-wrap;opacity:0;transition:opacity .2s ease}
-#zlt-sub .zlt-txt.vis{opacity:1}
-#zlt-sub .zlt-st{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(12,18,28,.78);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.92);font-size:12px;font-weight:600;text-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#zlt-sub .zlt-st:empty{display:none}
+html:root body #zlt-sub{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);transform:translateX(-50%);z-index:calc(var(--z-hud) + 6);max-width:min(88vw,860px);pointer-events:none;text-align:center;direction:rtl;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-weight:700;line-height:1.45;color:#fff;font-size:calc(19px * var(--zlt-s,1));display:none;flex-direction:column;align-items:center;gap:6px;transition:opacity .18s ease}
+html:root body #zlt-sub.on{display:flex}
+html:root body #zlt-sub .zlt-txt{display:inline-block;padding:6px 16px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);box-shadow:0 4px 16px rgba(0,0,0,.38);unicode-bidi:plaintext;word-break:break-word;white-space:pre-wrap;opacity:0;transition:opacity .2s ease}
+html:root body #zlt-sub .zlt-txt.vis{opacity:1}
+html:root body #zlt-sub .zlt-st{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(12,18,28,.82);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.94);font-size:12px;font-weight:600;text-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html:root body #zlt-sub .zlt-st:empty{display:none}
 
 /* تكيّف مع نظام هوية الشاشة data-screen */
-html[data-screen="mobile-portrait"] #zlt-sub{font-size:calc(16px * var(--zlt-s,1));max-width:92vw;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
-html[data-screen="mobile-landscape"] #zlt-sub{font-size:calc(18px * var(--zlt-s,1));max-width:82vw;bottom:calc(env(safe-area-inset-bottom,0px) + 54px)}
-html[data-screen="tablet"] #zlt-sub{font-size:calc(22px * var(--zlt-s,1));max-width:80vw;bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
-html[data-screen="desktop"] #zlt-sub{font-size:calc(26px * var(--zlt-s,1));max-width:74vw;bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
+html[data-screen="mobile-portrait"] body #zlt-sub{font-size:calc(16px * var(--zlt-s,1));max-width:92vw;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)}
+html[data-screen="mobile-landscape"] body #zlt-sub{font-size:calc(18px * var(--zlt-s,1));max-width:82vw;bottom:calc(env(safe-area-inset-bottom,0px) + 54px)}
+html[data-screen="tablet"] body #zlt-sub{font-size:calc(22px * var(--zlt-s,1));max-width:80vw;bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
+html[data-screen="desktop"] body #zlt-sub{font-size:calc(26px * var(--zlt-s,1));max-width:74vw;bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
 html:root body.zfit #zlt-sub{bottom:calc(env(safe-area-inset-bottom,0px) + 34px)}
 html[data-screen="mobile-landscape"] body.zfit #zlt-sub{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
-html[data-screen="mobile-portrait"] #zcc-pop{width:230px}
+html[data-screen="mobile-portrait"] body #zcc-pop#zcc-pop{width:230px}
 </style>
 <script id="zlt-js">
 /* ترجمة فورية بالذكاء الاصطناعي (EN → AR) عند رفع ملف فيديو محلي فقط (lf:).
    الواجهة: خياران فقط للجميع والمضيف — تفعيل/إطفاء وشريط حجم الخط.
-   المحرك: التقاط صوت الفيديو محلياً عبر AudioContext + كشف الكلام (VAD) + Whisper inside Web Worker + ترجمة عصبية EN→AR مع ذاكرة مؤقتة. */
+   المحرك: التقاط صوت الفيديو محلياً عبر AudioContext + كشف الكلام (VAD) + Whisper داخل Web Worker + ترجمة عصبية EN→AR مع ذاكرة مؤقتة. */
 (function(){
 if(window.ZLT)return;
 
 /* يمكن للمطور وضع رابط وكيل AI اختياري (مثل Cloudflare Worker لـ Gemini/Groq) لاحقاً لتسريع وجودة أعلى */
 var ZLT_CONFIG={
-  translateProxy:"https://zar.kk8016331.workers.dev/",
+  translateProxy:"",
   whisperModel:"onnx-community/whisper-tiny.en",
   transformersCdn:"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1/dist/transformers.min.js",
   sampleRate:16000,
@@ -8560,7 +8560,6 @@ var S={
   srcNode:null,
   procNode:null,
   muteGain:null,
-  ring:new Float32Array(0),
   preRoll:new Float32Array(0),
   chunks:[],
   chunkLen:0,
@@ -8569,6 +8568,7 @@ var S={
   silSamples:0,
   noiseFloor:0.004,
   worker:null,
+  wUrl:"",
   wReady:false,
   wLoading:false,
   wBusy:false,
@@ -8825,6 +8825,7 @@ function setSize(v){
 function resetAudioBuffer(){
   S.chunks=[];
   S.chunkLen=0;
+  S.preRoll=new Float32Array(0);
   S.inSpeech=false;
   S.speechSamples=0;
   S.silSamples=0;
@@ -8853,13 +8854,12 @@ function setEnabled(on){
   }
 }
 
-/* إعادة أخذ العينات إلى 16kHz Mono لـ Whisper */
+/* إعادة أخذ العينات إلى 16kHz Mono لـ Whisper (دائماً نسخة جديدة آمنة) */
 function downsample(buf,inRate,outRate){
-  if(inRate===outRate)return buf;
+  if(inRate===outRate)return new Float32Array(buf);
   var ratio=inRate/outRate;
   var len=Math.floor(buf.length/ratio);
   var res=new Float32Array(len);
-  var pos=0;
   for(var i=0;i<len;i++){
     var start=Math.floor(i*ratio);
     var end=Math.min(buf.length,Math.floor((i+1)*ratio));
@@ -8897,12 +8897,12 @@ function flushUtterance(){
   S.inSpeech=false;
   S.speechSamples=0;
   S.silSamples=0;
-  if(total<minN||speechSec<0.28)return;
+  if(total<minN||speechSec<0.28)return null;
   var pcm=concatChunks(chunks,total);
   /* تطبيع مستوى الصوت إذا كان الحوار هادئاً */
   var peak=0;
   for(var i=0;i<pcm.length;i++){var a=Math.abs(pcm[i]);if(a>peak)peak=a}
-  if(peak<0.02)return;
+  if(peak<0.02)return null;
   if(peak<0.65){
     var g=Math.min(3.5,0.72/peak);
     for(var j=0;j<pcm.length;j++)pcm[j]=Math.max(-1,Math.min(1,pcm[j]*g));
@@ -8911,14 +8911,15 @@ function flushUtterance(){
     if(S.pendingAudio.length>=2)S.pendingAudio.shift();
     S.pendingAudio.push(pcm);
     ensureWorker();
-    return;
+    return pcm;
   }
   if(S.wBusy){
     /* احتفظ بأحدث مقطع فقط لتجنّب تأخر الترجمة عن الحوار */
     S.pendingAudio=[pcm];
-    return;
+    return pcm;
   }
   sendToWorker(pcm);
+  return pcm;
 }
 
 function sendToWorker(pcm){
@@ -8932,24 +8933,12 @@ function sendToWorker(pcm){
   }
 }
 
-/* كشف الكلام الحي (VAD) */
-function onAudioFrame(ev){
-  if(!S.on||!S.vid||S.vid.paused||S.vid.ended||!activeHP())return;
-  var inp=ev.inputBuffer;
-  var ch0=inp.getChannelData(0);
-  var mono;
-  if(inp.numberOfChannels>1){
-    var ch1=inp.getChannelData(1);
-    mono=new Float32Array(ch0.length);
-    for(var i=0;i<ch0.length;i++)mono[i]=(ch0[i]+ch1[i])*0.5;
-  }else{
-    mono=ch0;
-  }
+/* معالجة إطار صوتي مع كشف الكلام التكيّفي (VAD) */
+function processPcm(mono,inRate){
   var sr=ZLT_CONFIG.sampleRate;
-  var d=downsample(mono,ev.inputBuffer.sampleRate,sr);
+  var d=downsample(mono,inRate,sr);
   var rms=calcRms(d);
 
-  /* تحديث عتبة الضجيج التكيّفية */
   if(!S.inSpeech){
     S.noiseFloor=S.noiseFloor*0.92+Math.min(rms,0.03)*0.08;
   }
@@ -8982,7 +8971,7 @@ function onAudioFrame(ev){
       }
       S.preRoll=merged;
     }
-    return;
+    return null;
   }
 
   S.chunks.push(d);
@@ -8997,8 +8986,24 @@ function onAudioFrame(ev){
   var maxN=Math.floor(sr*ZLT_CONFIG.maxUtterSec);
   var endSilN=Math.floor(sr*ZLT_CONFIG.silenceEndSec);
   if(S.silSamples>=endSilN||S.chunkLen>=maxN){
-    flushUtterance();
+    return flushUtterance();
   }
+  return null;
+}
+
+function onAudioFrame(ev){
+  if(!S.on||!S.vid||S.vid.paused||S.vid.ended||!activeHP())return;
+  var inp=ev.inputBuffer;
+  var ch0=inp.getChannelData(0);
+  var mono;
+  if(inp.numberOfChannels>1){
+    var ch1=inp.getChannelData(1);
+    mono=new Float32Array(ch0.length);
+    for(var i=0;i<ch0.length;i++)mono[i]=(ch0[i]+ch1[i])*0.5;
+  }else{
+    mono=ch0;
+  }
+  processPcm(mono,inp.sampleRate);
 }
 
 /* ربط Web Audio بملف <video> بدون التأثير على صوت الفيلم */
@@ -9148,8 +9153,8 @@ function ensureWorker(){
   setStatus("جاري تجهيز الذكاء الاصطناعي…");
   try{
     var blob=new Blob([buildWorkerCode()],{type:"text/javascript"});
-    var url=URL.createObjectURL(blob);
-    var w=new Worker(url,{type:"module"});
+    S.wUrl=URL.createObjectURL(blob);
+    var w=new Worker(S.wUrl,{type:"module"});
     S.worker=w;
     w.onmessage=function(ev){
       var d=ev.data||{};
@@ -9200,7 +9205,6 @@ function ensureWorker(){
 function translate(text){
   var q=String(text||"").trim();
   if(!q)return Promise.resolve("");
-  /* إذا كان النص عربياً أصلاً لا نترجمه */
   if(/[\u0600-\u06FF]/.test(q)&&!/[a-zA-Z]{3,}/.test(q))return Promise.resolve(q);
   var key=q.toLowerCase();
   if(S.cache.has(key))return Promise.resolve(S.cache.get(key));
@@ -9214,31 +9218,13 @@ function translate(text){
     return ar;
   };
 
-  /* 1) وكيل Gemini على Cloudflare Worker للترجمة السينمائية الطبيعية */
+  /* 1) وكيل AI اختياري (Gemini / Groq / OpenAI) إذا فعّله المطور */
   var p1=ZLT_CONFIG.translateProxy
     ? fetch(ZLT_CONFIG.translateProxy,{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          text:q,
-          from:"en",
-          to:"ar",
-          mode:"cinema_subtitle",
-          prompt:"Translate this English movie dialogue into concise, natural Arabic subtitles only (no quotes, no explanations):\n"+q
-        })
-      }).then(function(r){
-        if(!r.ok)throw 0;
-        var ct=(r.headers&&r.headers.get&&r.headers.get("content-type"))||"";
-        if(ct.indexOf("application/json")>=0)return r.json();
-        return r.text().then(function(t){try{return JSON.parse(t)}catch(e){return t}});
-      }).then(function(j){
-        if(typeof j==="string")return j.trim();
-        if(!j)throw 0;
-        var g=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts[0]&&j.candidates[0].content.parts[0].text;
-        var out=j.translation||j.text||j.result||j.output||j.reply||g||"";
-        if(!String(out).trim())throw 0;
-        return String(out).replace(/^["'«»“”]+|["'«»“”]+$/g,"").trim();
-      })
+        body:JSON.stringify({text:q,from:"en",to:"ar"})
+      }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.translation||j.text||""})
     : Promise.reject(0);
 
   /* 2) محرك الترجمة العصبية السريع (بدون مفتاح API) */
@@ -9326,6 +9312,8 @@ window.ZLT={
   showSubtitle:showSubtitle,
   translate:translate,
   cleanTranscript:cleanTranscript,
+  processPcm:processPcm,
+  resetAudioBuffer:resetAudioBuffer,
   tick:tick,
   togglePop:togglePop,
   state:function(){
@@ -9338,6 +9326,8 @@ window.ZLT={
       wLoading:S.wLoading,
       wErr:S.wErr,
       hasVideo:!!S.vid,
+      inSpeech:S.inSpeech,
+      pendingCount:S.pendingAudio.length,
       lastEn:S.lastEn,
       lastAr:S.lastAr
     };
